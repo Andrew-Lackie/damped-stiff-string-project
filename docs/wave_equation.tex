@@ -1,0 +1,453 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{cancel}
+
+\title{Wave Equation and Unforced Beam Equation}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{1D Wave Equation}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2,>=stealth]
+  % string element
+  \draw[thick] (0,0) -- (3.2,0);
+  \draw[thick] (1,0) .. controls (1.8,0.8) and (2.4,1.15) .. (3.3,1.4);
+  % tension vectors
+  \draw[->] (1,0) -- (0.55,-0.55) node[below left] {$T$};
+  \draw[->] (3.3,1.4) -- (4.2,1.68) node[right] {$T$};
+  % angle at left end
+  \draw (1.45,0) arc (0:45:0.45);
+  \node at (1.6,0.25) {$\phi$};
+  % angle at right end
+  \draw[dashed] (3.3,1.4) -- (4.3,1.4);
+  \node[below right] at (3.6,1.4) {$\phi + d\phi$};
+\end{tikzpicture}
+\end{center}
+
+Recall the Taylor expansion
+\[
+  f(a+h) = f(a) + f'(a)\,h + O(h^2).
+\]
+
+The horizontal force on the element is
+\[
+  F_x = T\cos(\phi + d\phi) - T\cos(\phi),
+\]
+but $\phi$ is small, so $\cos(\phi) \approx \cos(\phi + d\phi) \approx 1$
+\[
+  \Rightarrow F_x \approx T - T = 0,
+\]
+i.e.\ to first order there is no net horizontal force and the element moves only vertically.
+The vertical force is
+\[
+  F_y = T\sin(\phi + d\phi) - T\sin(\phi)
+      = T\left[\sin\phi + \cos\phi\, d\phi - \sin\phi\right]
+      = T\cos\phi\, d\phi.
+\]
+Now
+\[
+  d\phi = \frac{\partial \phi}{\partial x}\,dx
+  \quad\text{and}\quad
+  \phi = \frac{\partial u}{\partial x},
+\]
+and $\cos\phi = 1$ since $\phi$ is small. Then
+\[
+  F_y = T\cos\phi\, d\phi = T\frac{\partial^2 u}{\partial x^2}\,dx,
+  \quad\text{but}\quad
+  F_y = \rho\frac{\partial^2 u}{\partial t^2}\,dx.
+\]
+Equating gives
+\[
+  \rho\frac{\partial^2 u}{\partial t^2} = T\frac{\partial^2 u}{\partial x^2}
+  \;\Rightarrow\;
+  \frac{\partial^2 u}{\partial t^2} = \frac{T}{\rho}\frac{\partial^2 u}{\partial x^2}.
+\]
+Let $c = \sqrt{T/\rho}$, then
+\[
+  \boxed{\frac{\partial^2 u}{\partial t^2} = c^2\frac{\partial^2 u}{\partial x^2}}
+\]
+
+\subsection{Separation of Variables}
+
+Let $u = X(x)\,G(t)$, then
+\[
+  \frac{\partial u}{\partial t}
+  = \cancelto{0}{\frac{\partial X(x)}{\partial t}}\,G + \frac{\partial G}{\partial t}\,X,
+\]
+\[
+  \frac{\partial^2 u}{\partial t^2} = \frac{\partial^2 G}{\partial t^2}X,
+  \qquad
+  \frac{\partial u}{\partial x} = \frac{\partial X}{\partial x}G,
+  \qquad
+  \frac{\partial^2 u}{\partial x^2} = \frac{\partial^2 X}{\partial x^2}G.
+\]
+Substituting,
+\[
+  \frac{\partial^2 G}{\partial t^2}X = c^2\frac{\partial^2 X}{\partial x^2}G
+  \;\Rightarrow\;
+  \ddot{G}X = c^2 X'' G
+  \;\Rightarrow\;
+  \frac{\ddot{G}}{G} = c^2\frac{X''}{X} = -\lambda^2
+\]
+\[
+  \Rightarrow \ddot{G} = -c^2\lambda^2 G
+  \quad\text{and}\quad
+  X'' = -\lambda^2 X.
+\]
+
+The spatial solution is
+\[
+  X(x) = C_1\cos(\lambda x) + C_2\sin(\lambda x),
+\]
+with boundary conditions $X(0) = X(\ell) = 0$:
+\[
+  X(0) = C_1 \;\Rightarrow\; C_1 = 0,
+\]
+\[
+  X(\ell) = C_2\sin(\lambda\ell) = 0
+  \;\Rightarrow\; \lambda\ell = \pi n
+  \;\Rightarrow\; \lambda = \frac{\pi n}{\ell}
+  \;\Rightarrow\; X_n(x) = C_n\sin\!\left(\frac{n\pi x}{\ell}\right).
+\]
+Since $C_2$ gets absorbed into the other constants, let it be $C_2 = 1$. Then
+\[
+  G_n(t) = A_n\cos(c\lambda t) + B_n\sin(c\lambda t)
+         = A_n\cos\!\left(\frac{cn\pi t}{\ell}\right) + B_n\sin\!\left(\frac{cn\pi t}{\ell}\right)
+\]
+\[
+  \Rightarrow
+  \boxed{u(x,t) = \sum_n\left[A_n\cos\!\left(\frac{cn\pi t}{\ell}\right)
+    + B_n\sin\!\left(\frac{cn\pi t}{\ell}\right)\right]\sin\!\left(\frac{n\pi x}{\ell}\right)}
+\]
+
+\section{Unforced Beam Equation}
+
+\[
+  \frac{\partial^2 u}{\partial t^2}
+  = \frac{T}{\mu}\frac{\partial^2 u}{\partial x^2} - \frac{EI}{\mu}\frac{\partial^4 u}{\partial x^4}
+\]
+where $T$ is the tension, $\mu$ the linear mass density, $E$ Young's modulus and $I$ the area moment of inertia.
+
+Let $u(x,t) = X(x)\,G(t)$, then
+\[
+  \ddot{G}X = \frac{T}{\mu}X'' G - \frac{EI}{\mu}X'''' G
+\]
+\[
+  \Rightarrow \frac{\ddot{G}}{G} = \frac{T}{\mu}\frac{X''}{X} - \frac{EI}{\mu}\frac{X''''}{X} = -\lambda
+\]
+\[
+  \Rightarrow \ddot{G} = -\lambda G \;\Rightarrow\; \ddot{G} + \lambda G = 0,
+\]
+\[
+  \frac{EI}{\mu}X'''' - \frac{T}{\mu}X'' - \lambda X = 0
+  \;\Rightarrow\;
+  EI\,X'''' - T X'' - \mu\lambda X = 0.
+\]
+
+Let $X(x) = e^{rx}$, then
+\[
+  EI\,r^4 - T r^2 - \mu\lambda = 0.
+\]
+Let $z = r^2$, then
+\[
+  EI\,z^2 - T z - \mu\lambda = 0
+  \;\Rightarrow\;
+  z_\pm = \frac{T \pm \sqrt{T^2 + 4EI\mu\lambda}}{2EI}.
+\]
+Since $\sqrt{T^2 + 4EI\mu\lambda} > T$, one root is positive and one is negative. Call them
+\[
+  \alpha^2 = z_+ = \frac{T + \sqrt{T^2 + 4EI\mu\lambda}}{2EI} > 0
+  \quad\text{and}\quad
+  -\beta^2 = z_- = \frac{T - \sqrt{T^2 + 4EI\mu\lambda}}{2EI} < 0,
+\]
+so $r = \pm\alpha$ and $r = \pm i\beta$. Then
+\[
+  X(x) = A\cosh(\alpha x) + B\sinh(\alpha x) + C\cos(\beta x) + D\sin(\beta x).
+\]
+
+\subsection{Boundary Conditions}
+
+\[
+  X(0) = X(\ell) = 0
+\]
+\[
+  X(0) = A + C = 0 \;\Rightarrow\; A = -C
+\]
+\[
+  X''(0) = X''(\ell) = 0
+\]
+\[
+  \Rightarrow X''(0) = \alpha^2 A - \beta^2 C = A(\alpha^2 + \beta^2) = 0,
+  \quad\text{but } \alpha^2 + \beta^2 \neq 0, \text{ so } A = C = 0
+\]
+\[
+  \Rightarrow X(x) = B\sinh(\alpha x) + D\sin(\beta x)
+\]
+\[
+  X(\ell) = B\sinh(\alpha\ell) + D\sin(\beta\ell) = 0
+\]
+\[
+  X''(\ell) = \alpha^2 B\sinh(\alpha\ell) - \beta^2 D\sin(\beta\ell) = 0
+\]
+\[
+  \beta^2 X(\ell) + X''(\ell) = \beta^2 B\sinh(\alpha\ell) + \alpha^2 B\sinh(\alpha\ell)
+\]
+\[
+  \Rightarrow B(\alpha^2 + \beta^2)\sinh(\alpha\ell) = 0.
+\]
+Since $\sinh(\alpha\ell) \neq 0$ and $\alpha^2 + \beta^2 \neq 0$, $B = 0$.
+\[
+  X(\ell) = D\sin(\beta\ell) = 0
+  \;\Rightarrow\; \beta\ell = n\pi
+  \;\Rightarrow\; \beta = \frac{n\pi}{\ell}
+\]
+\[
+  \Rightarrow X_n(x) = D_n\sin\!\left(\frac{n\pi x}{\ell}\right)
+\]
+
+\subsection{Dispersion Relation}
+
+\[
+  -\beta^2 = z_- = \frac{T - \sqrt{T^2 + 4EI\mu\lambda}}{2EI}
+  \;\Rightarrow\;
+  2\beta^2 EI + T = \sqrt{T^2 + 4EI\mu\lambda}
+\]
+\[
+  \cancel{4}\beta^4E^2I^2 + \cancel{4}\beta^2 EIT + \cancel{T^2} = \cancel{T^2} + \cancel{4}EI\mu\lambda
+\]
+\[
+  \lambda = \frac{\beta^4 EI}{\mu} + \frac{\beta^2 T}{\mu},
+  \qquad
+  \beta_n = \frac{n\pi}{\ell}
+  \;\Rightarrow\;
+  \lambda_n = \left(\frac{n\pi}{\ell}\right)^4\frac{EI}{\mu} + \left(\frac{n\pi}{\ell}\right)^2\frac{T}{\mu}
+\]
+\[
+  \omega_n^2 = \lambda_n
+  \;\Rightarrow\;
+  \omega_n^2 = \left(\frac{n\pi}{\ell}\right)^4\frac{EI}{\mu} + \left(\frac{n\pi}{\ell}\right)^2\frac{T}{\mu}
+\]
+\[
+  \boxed{u(x,t) = \sum_{n=1}^{\infty}\left[A_n\cos(\omega_n t) + B_n\sin(\omega_n t)\right]\sin\!\left(\frac{n\pi x}{\ell}\right)}
+\]
+
+\section{Damped Stiff String}
+
+Adding a frequency-independent loss $\sigma_0$ and a frequency-dependent loss $\sigma_1$ to the beam equation gives
+\[
+  \frac{\partial^2 u}{\partial t^2}
+  = \frac{T}{\mu}\frac{\partial^2 u}{\partial x^2}
+  - \frac{EI}{\mu}\frac{\partial^4 u}{\partial x^4}
+  - 2\sigma_0\frac{\partial u}{\partial t}
+  + 2\sigma_1\frac{\partial^3 u}{\partial t\,\partial x^2}
+\]
+
+Let $u(x,t) = X(x)\,G(t)$, then
+\[
+  \ddot{G}X = \frac{T}{\mu}X''G - \frac{EI}{\mu}X''''G - 2\sigma_0\dot{G}X + 2\sigma_1\dot{G}X''.
+\]
+The boundary conditions $X(0) = X(\ell) = 0$ and $X''(0) = X''(\ell) = 0$ are the same as before, so
+the spatial solution is unchanged:
+\[
+  X_n(x) = \sin(\beta_n x), \qquad \beta_n = \frac{n\pi}{\ell}
+\]
+\[
+  \Rightarrow X_n'' = -\beta_n^2 X_n \quad\text{and}\quad X_n'''' = \beta_n^4 X_n.
+\]
+Substituting,
+\[
+  \ddot{G}X_n = -\beta_n^2\frac{T}{\mu}GX_n - \beta_n^4\frac{EI}{\mu}GX_n - 2\sigma_0\dot{G}X_n - 2\sigma_1\beta_n^2\dot{G}X_n
+\]
+\[
+  \Rightarrow \ddot{G} + 2\left(\sigma_0 + \sigma_1\beta_n^2\right)\dot{G}
+  + \left(\beta_n^4\frac{EI}{\mu} + \beta_n^2\frac{T}{\mu}\right)G = 0.
+\]
+Let $\sigma_n = \sigma_0 + \sigma_1\beta_n^2$ and use $\omega_n^2$ from before, then
+\[
+  \ddot{G} + 2\sigma_n\dot{G} + \omega_n^2 G = 0.
+\]
+
+Let $G(t) = e^{st}$, then
+\[
+  s^2 + 2\sigma_n s + \omega_n^2 = 0
+  \;\Rightarrow\;
+  s = -\sigma_n \pm \sqrt{\sigma_n^2 - \omega_n^2}.
+\]
+For $\sigma_n < \omega_n$ (underdamped), let $\tilde{\omega}_n = \sqrt{\omega_n^2 - \sigma_n^2}$, then
+\[
+  s = -\sigma_n \pm i\tilde{\omega}_n
+  \;\Rightarrow\;
+  G_n(t) = e^{-\sigma_n t}\left[A_n\cos(\tilde{\omega}_n t) + B_n\sin(\tilde{\omega}_n t)\right]
+\]
+\[
+  \Rightarrow
+  \boxed{u(x,t) = \sum_{n=1}^{\infty} e^{-\sigma_n t}\left[A_n\cos(\tilde{\omega}_n t) + B_n\sin(\tilde{\omega}_n t)\right]\sin\!\left(\frac{n\pi x}{\ell}\right)}
+\]
+where
+\[
+  \sigma_n = \sigma_0 + \sigma_1\left(\frac{n\pi}{\ell}\right)^2,
+  \qquad
+  \tilde{\omega}_n^2 = \left(\frac{n\pi}{\ell}\right)^4\frac{EI}{\mu} + \left(\frac{n\pi}{\ell}\right)^2\frac{T}{\mu} - \sigma_n^2.
+\]
+Since $\sigma_n$ grows like $n^2$, the higher harmonics decay faster. Setting $\sigma_0 = \sigma_1 = 0$ recovers the undamped solution.
+If $\sigma_n > \omega_n$ for some large $n$, that mode is overdamped and decays without oscillating:
+\[
+  G_n(t) = e^{-\sigma_n t}\left[A_n\cosh\!\left(\sqrt{\sigma_n^2 - \omega_n^2}\,t\right) + B_n\sinh\!\left(\sqrt{\sigma_n^2 - \omega_n^2}\,t\right)\right].
+\]
+
+\section{Numerical Method}
+
+Write the damped stiff string with $c^2 = T/\mu$, $\kappa^2 = EI/\mu$, and an external force per unit length $f(x,t)$:
+\[
+  \frac{\partial^2 u}{\partial t^2}
+  = c^2\frac{\partial^2 u}{\partial x^2}
+  - \kappa^2\frac{\partial^4 u}{\partial x^4}
+  - 2\sigma_0\frac{\partial u}{\partial t}
+  + 2\sigma_1\frac{\partial^3 u}{\partial t\,\partial x^2}
+  + \frac{f}{\mu}
+\]
+
+\subsection{Grid}
+
+Split the string into $N$ intervals and step through time with a fixed step:
+\[
+  x_i = i\,\Delta x, \quad \Delta x = \frac{\ell}{N}, \quad i = 0, 1, \dots, N,
+  \qquad
+  t_n = n\,\Delta t,
+  \qquad
+  u_i^n \approx u(x_i, t_n).
+\]
+The ends are fixed, $u_0^n = u_N^n = 0$, so only the $N-1$ interior points are unknowns. Collect them into a vector
+\[
+  \mathbf{u}^n = \begin{bmatrix} u_1^n & u_2^n & \cdots & u_{N-1}^n \end{bmatrix}^{\mathsf{T}}.
+\]
+
+\subsection{Second Derivative}
+
+Taylor expanding $u(x \pm \Delta x)$ and adding,
+\[
+  u_{i+1} + u_{i-1} = 2u_i + \Delta x^2\, u_{xx}(x_i) + O(\Delta x^4)
+  \;\Rightarrow\;
+  u_{xx}(x_i) \approx \frac{u_{i-1} - 2u_i + u_{i+1}}{\Delta x^2}.
+\]
+This is the stencil $[1, -2, 1]/\Delta x^2$. Applying it at every interior point gives the matrix
+\[
+  D_{xx} = \frac{1}{\Delta x^2}
+  \begin{bmatrix}
+    -2 & 1 & & & \\
+    1 & -2 & 1 & & \\
+    & \ddots & \ddots & \ddots & \\
+    & & 1 & -2 & 1 \\
+    & & & 1 & -2
+  \end{bmatrix},
+  \qquad
+  D_{xx}\mathbf{u} \approx u_{xx} \text{ at each interior point}.
+\]
+In the first row the stencil wants $u_0$, but $u_0 = 0$, so that row is just $(-2u_1 + u_2)/\Delta x^2$. The last row works the same way with $u_N = 0$.
+
+\subsection{Fourth Derivative}
+
+Applying the second-difference stencil twice gives
+\[
+  u_{xxxx}(x_i) \approx \frac{u_{i-2} - 4u_{i-1} + 6u_i - 4u_{i+1} + u_{i+2}}{\Delta x^4},
+\]
+the stencil $[1, -4, 6, -4, 1]/\Delta x^4$. At the first interior point this needs a ghost point $u_{-1}$ outside the string:
+\[
+  u_{xxxx}(x_1) \approx \frac{u_{-1} - 4u_0 + 6u_1 - 4u_2 + u_3}{\Delta x^4}.
+\]
+The simply supported condition $u_{xx}(0) = 0$ gives
+\[
+  \frac{u_{-1} - 2u_0 + u_1}{\Delta x^2} = 0
+  \;\Rightarrow\;
+  u_{-1} = -u_1 \quad (\text{since } u_0 = 0),
+\]
+so
+\[
+  u_{xxxx}(x_1) \approx \frac{-u_1 + 6u_1 - 4u_2 + u_3}{\Delta x^4} = \frac{5u_1 - 4u_2 + u_3}{\Delta x^4}.
+\]
+The same thing happens at the right end with $u_{N+1} = -u_{N-1}$. So the matrix is pentadiagonal, with a 5 instead of a 6 in the two corners:
+\[
+  D_{xxxx} = \frac{1}{\Delta x^4}
+  \begin{bmatrix}
+    5 & -4 & 1 & & & \\
+    -4 & 6 & -4 & 1 & & \\
+    1 & -4 & 6 & -4 & 1 & \\
+    & \ddots & \ddots & \ddots & \ddots & \ddots \\
+    & & 1 & -4 & 6 & -4 \\
+    & & & 1 & -4 & 5
+  \end{bmatrix}.
+\]
+In fact $D_{xxxx} = D_{xx}^2$ exactly, which makes sense: the corner 5 comes from $(-2)(-2) + (1)(1)$. These are the same boundary conditions as the analytical solution, $X = X'' = 0$ at both ends.
+
+\subsection{Time Stepping}
+
+Use centered differences in time:
+\[
+  u_{tt} \approx \frac{\mathbf{u}^{n+1} - 2\mathbf{u}^n + \mathbf{u}^{n-1}}{\Delta t^2},
+  \qquad
+  u_t \approx \frac{\mathbf{u}^{n+1} - \mathbf{u}^{n-1}}{2\Delta t},
+\]
+and evaluate the stiffness and tension terms as the average of the next and previous time steps:
+\[
+  u_{xx} \approx D_{xx}\,\frac{\mathbf{u}^{n+1} + \mathbf{u}^{n-1}}{2},
+  \qquad
+  u_{xxxx} \approx D_{xxxx}\,\frac{\mathbf{u}^{n+1} + \mathbf{u}^{n-1}}{2},
+  \qquad
+  u_{txx} \approx D_{xx}\,\frac{\mathbf{u}^{n+1} - \mathbf{u}^{n-1}}{2\Delta t}.
+\]
+Since $\tfrac{1}{2}(\mathbf{u}^{n+1} + \mathbf{u}^{n-1}) = \mathbf{u}^n + O(\Delta t^2)$, every term is still second-order accurate. Substituting and multiplying through by $\Delta t^2$,
+\begin{align*}
+  \mathbf{u}^{n+1} - 2\mathbf{u}^n + \mathbf{u}^{n-1}
+  &= \frac{c^2\Delta t^2}{2}D_{xx}\left(\mathbf{u}^{n+1} + \mathbf{u}^{n-1}\right)
+   - \frac{\kappa^2\Delta t^2}{2}D_{xxxx}\left(\mathbf{u}^{n+1} + \mathbf{u}^{n-1}\right) \\
+  &\quad - \sigma_0\Delta t\left(\mathbf{u}^{n+1} - \mathbf{u}^{n-1}\right)
+   + \sigma_1\Delta t\, D_{xx}\left(\mathbf{u}^{n+1} - \mathbf{u}^{n-1}\right)
+   + \frac{\Delta t^2}{\mu}\mathbf{f}^n.
+\end{align*}
+Moving every $\mathbf{u}^{n+1}$ to the left and every $\mathbf{u}^{n-1}$ to the right,
+\[
+  A\,\mathbf{u}^{n+1} = 2\mathbf{u}^n + C\,\mathbf{u}^{n-1} + \frac{\Delta t^2}{\mu}\mathbf{f}^n
+\]
+where
+\[
+  A = (1 + \sigma_0\Delta t)I - \left(\frac{c^2\Delta t^2}{2} + \sigma_1\Delta t\right)D_{xx} + \frac{\kappa^2\Delta t^2}{2}D_{xxxx},
+\]
+\[
+  C = -(1 - \sigma_0\Delta t)I + \left(\frac{c^2\Delta t^2}{2} - \sigma_1\Delta t\right)D_{xx} - \frac{\kappa^2\Delta t^2}{2}D_{xxxx}.
+\]
+Each time step is one linear solve for $\mathbf{u}^{n+1}$. Since $A$ is pentadiagonal (bandwidth 2), this solve takes $O(N)$ operations instead of $O(N^3)$, and $A$ never changes, so it is built once.
+
+\subsection{Stability}
+
+The scheme is implicit because the spatial terms use $\mathbf{u}^{n+1}$. To see why this matters, take the lossless case $\sigma_0 = \sigma_1 = 0$, $f = 0$, and look at one eigenvector of $D_{xx}$ (it is also an eigenvector of $D_{xxxx} = D_{xx}^2$; the eigenvectors are $\sin(n\pi x_i/\ell)$). Let $D_{xx} \to -p$ and $D_{xxxx} \to q$ with $p, q > 0$, and try $\mathbf{u}^n = z^n$:
+\[
+  z^2 - 2z + 1 = -a\left(z^2 + 1\right),
+  \qquad
+  a = \frac{\Delta t^2}{2}\left(c^2 p + \kappa^2 q\right) \geq 0
+\]
+\[
+  \Rightarrow (1 + a)z^2 - 2z + (1 + a) = 0.
+\]
+The product of the roots is $1$, and the discriminant $4 - 4(1+a)^2 \leq 0$, so the roots are complex conjugates with $|z| = 1$. No mode ever grows, for any $\Delta t$ and $\Delta x$. Adding $\sigma_0, \sigma_1 > 0$ only shrinks $|z|$.
+
+An explicit scheme would need $c\,\Delta t / \Delta x \leq 1$, and the stiffness term would make the limit far stricter, roughly $\Delta t \lesssim \Delta x^2 / \kappa$. With $\Delta t = 1/44100$ s (one audio sample) and $N = 120$, the simulation has $c\,\Delta t/\Delta x \approx 1.4$, which an explicit scheme could not run. The implicit scheme lets the time step be exactly one audio sample.
+
+\subsection{Excitation and Output}
+
+The pluck is a force concentrated near $x_p = 0.2\,\ell$ with a Gaussian profile, switched on as a half sine for $\tau = 2$ ms:
+\[
+  f(x,t) =
+  \begin{cases}
+    F_0\sin\!\left(\dfrac{\pi t}{\tau}\right)\exp\!\left(-\dfrac{(x - x_p)^2}{2w^2}\right), & 0 \leq t < \tau, \\[2ex]
+    0, & t \geq \tau,
+  \end{cases}
+\]
+with $F_0 = 50$ and $w = 1.5$ cm. After the pluck the string rings freely, and the modes decay at the rates $\sigma_n$ found in the analytical solution.
+The sound is the displacement at a single pickup point near $x = 0.8\,\ell$, recorded once per time step. It is then shifted to zero mean, normalized, and saved as audio.
+
+\end{document}

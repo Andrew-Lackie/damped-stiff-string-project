@@ -1,0 +1,1 @@
+# damped-stiff-string-project
